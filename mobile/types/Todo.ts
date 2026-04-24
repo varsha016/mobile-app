@@ -48,11 +48,12 @@
  
 
 export type Todo = {
-  id: number
+  _id?: number
   user_id?: number
   description: string
   task: string
-  priority: string
+  priority: string,
+  complete?: boolean
 }
 export type CREATE_TODO_REQUEST = {
   massage?: string
@@ -67,8 +68,13 @@ export type CREATE_TODO_REQUEST = {
 export type CREATE_TODO_RESPONSE = Todo
 
 export type GET_TODO_REQUEST = void
-
-export type GET_TODO_RESPONSE = Todo[]
+export type GET_TODO_RESPONSE = {
+massage:string
+   result:{   task: string
+    user_id: number
+    description: string
+    priority: string}
+}
 
 export type UPDATE_TODO_REQUEST = {
   id?: number

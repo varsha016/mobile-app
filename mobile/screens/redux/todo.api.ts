@@ -30,17 +30,17 @@ export const todoApi = createApi({
         
     }),
     updateTodo: builder.mutation<UPDATE_TODO_RESPONSE, UPDATE_TODO_REQUEST>({
-      query: ({ id, ...patch }) => ({
+      query: userData => ({
         // url: `todos/${id}`,
-        url: `/update/${id}`,
+        url: "/update/"+ userData._id,
         method: 'PATCH',
-        body: patch
+        body: userData
       })
     }),
     deleteTodo: builder.mutation<DELETE_TODO_RESPONSE, DELETE_TODO_REQUEST>({
-      query: (id) => ({
+      query: userData => ({
         // url: `todos/${id}`,
-        url: `/delete/${id}`,
+            url: "/delete/"+ userData.id,
         method: 'DELETE'
       })
     })
@@ -48,4 +48,5 @@ export const todoApi = createApi({
   }
 })
 
-export const {useCreateTodoMutation,useGetTodosQuery,useDeleteTodoMutation,useUpdateTodoMutation} = todoApi
+export const { useCreateTodoMutation, useGetTodosQuery, useDeleteTodoMutation, useUpdateTodoMutation,
+  useLazyGetTodosQuery } = todoApi

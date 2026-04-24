@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "seed": "cd seeder && node index.js"
   },
   "keywords": [],
